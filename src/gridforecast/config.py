@@ -47,7 +47,7 @@ if not IS_DOCKER:
 
 
 # ============================================================
-# Data
+# Data & Synthetic Generator
 # ============================================================
 TRAIN_RATIO = 0.8
 FORECAST_HORIZON_HOURS = 24
@@ -55,6 +55,39 @@ RANDOM_SEED = 42
 
 CONSUMPTION_STABLE = SYNTHETIC_DIR / "consumption_stable.parquet"
 CONSUMPTION_DRIFT = SYNTHETIC_DIR / "consumption_drift.parquet"
+
+HOURS_PER_DAY = 24
+N_DAYS_TOTAL = 730
+DRIFT_TYPES = ["stable", "sudden", "gradual", "recurring"]
+
+BASE_LOAD_MW = 1000.0
+DAILY_AMPLITUDE_MW = 120.0
+NOISE_STD_MW = 15.0
+SEASONAL_AMPLITUDE = 0.12
+
+MORNING_PEAK_HOURS = [7, 8, 9]
+EVENING_PEAK_HOURS = [18, 19, 20, 21]
+
+TEMP_COMFORT_LOW = 10.0
+TEMP_COMFORT_MID = 18.0
+TEMP_COMFORT_HIGH = 25.0
+
+WINTER_PEAK_MONTHS = [12, 1, 2]
+SUMMER_PEAK_MONTHS = [6, 7, 8]
+
+WEEKEND_DAYS = [5, 6]
+WEEKEND_REDUCTION = 0.85
+HOLIDAY_REDUCTION = 0.80
+
+SUDDEN_DRIFT_DAY = 365
+SUDDEN_DRIFT_MAGNITUDE = -0.20
+SUDDEN_DRIFT_RECOVERY_DAYS = 60
+
+GRADUAL_DRIFT_START_DAY = 200
+GRADUAL_DRIFT_END_DAY = 730
+GRADUAL_DRIFT_MAGNITUDE = 0.15
+
+RECURRING_PERIOD_DAYS = 365
 
 
 # ============================================================
