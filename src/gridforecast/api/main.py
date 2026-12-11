@@ -78,7 +78,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="GridForecast API",
     description="Прогнозиране на потребление на електроенергия (MW)",
-    version="2.0.1-1",
+    version="2.0.1",
     lifespan=lifespan,
 )
 
